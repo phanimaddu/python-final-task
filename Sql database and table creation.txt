@@ -1,0 +1,22 @@
+-- Smart Expense Management System -----------
+
+CREATE DATABASE Expense_Management;
+
+USE Expense_Management;
+
+CREATE TABLE users (
+    user_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50)
+);
+select * from users;
+
+CREATE TABLE expenses (
+    exp_id INT PRIMARY KEY AUTO_INCREMENT,
+    user_id INT,
+    amount FLOAT,
+    category VARCHAR(50),
+    description VARCHAR(100),
+    date DATE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+select * from expenses;
